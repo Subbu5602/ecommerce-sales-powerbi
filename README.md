@@ -10,7 +10,7 @@ An end-to-end business intelligence project: raw CSVs → cleaned star-schema da
 
 | Step | Milestone | Done when | Status |
 |------|-----------|-----------|--------|
-| C2·D19 | Kick off: pick a dataset with several related tables | Repo exists and the README lists the 5 business questions | 🔄 In progress |
+| C2·D19 | Kick off: pick a dataset with several related tables | Repo exists and the README lists the 5 business questions | ✅ Completed |
 | C3·D3 | Power Query cleaning and dimension/fact split | Every table has named steps, correct data types and no errors | ⬜ |
 | C3·D6 | Star schema, relationships and a date table | Model view shows one fact table, 3+ dimensions and clean relationships | ⬜ |
 | C3·D10 | DAX measure set 1 | Measures table with totals, ratios and a running total, using variables | ⬜ |
