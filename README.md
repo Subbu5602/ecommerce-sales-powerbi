@@ -2,7 +2,7 @@
 
 An end-to-end business intelligence project: raw CSVs → cleaned star-schema data model → DAX measures → an interactive multi-page Power BI report covering sales, profit, customers, marketing and operations of an e-commerce business.
 
-> **Status:** Milestones 1 (kick-off) and 2(Power Query cleaning and dimension/fact split) complete. Next: Star schema, relationships and date table.
+> **Status:** Milestones 1 to 3 complete (dataset and questions, Power Query cleaning, star schema and date table). Next: DAX measure set 1.
 
 ---
 
@@ -12,7 +12,7 @@ An end-to-end business intelligence project: raw CSVs → cleaned star-schema da
 |------|-----------|-----------|--------|
 | C2·D19 | Kick off: pick a dataset with several related tables | Repo exists and the README lists the 5 business questions | ✅ Done  |
 | C3·D3 | Power Query cleaning and dimension/fact split | Every table has named steps, correct data types and no errors | ✅ Done  |
-| C3·D6 | Star schema, relationships and a date table | Model view shows one fact table, 3+ dimensions and clean relationships | ⬜ |
+| C3·D6 | Star schema, relationships and a date table | Model view shows one fact table, 3+ dimensions and clean relationships | ✅ Done |
 | C3·D10 | DAX measure set 1 | Measures table with totals, ratios and a running total, using variables | ⬜ |
 | C3·D15 | DAX set 2: time intelligence | YoY and period-to-date measures checked against hand-computed values | ⬜ |
 | C3·D17 | Report pages: drill-through, tooltips, bookmarks | Three pages that answer the 5 business questions | ⬜ |
@@ -123,14 +123,17 @@ An end-to-end business intelligence project: raw CSVs → cleaned star-schema da
 One fact table (`Fact_OrderItems`, order-line grain) and four dimensions, each joined many-to-one from the fact:
  
 ```
-          Dim_Date      Dim_Customer
+          Dim_Customer      Dim_Order
               \            /
                v          v
               Fact_OrderItems
                ^          ^
               /            \
-       Dim_Product       Dim_Order
+       Dim_Product       Dim_Date
 ```
+
+![Model View](images/model_view.png)
+
  
 | Table | Rows | Role |
 |-------|------|------|
@@ -138,9 +141,9 @@ One fact table (`Fact_OrderItems`, order-line grain) and four dimensions, each j
 | `Dim_Customer` | ~25,000 | Demographics, segment, location, acquisition cost |
 | `Dim_Product` | 1,175 | Category, sub-category, brand, supplier, cost, rating |
 | `Dim_Order` | 138,116 | Order attributes (status, channel, payment, shipping, delivery, returns, rating, marketing) plus hidden `order_level_*` reconciliation columns |
-| `Dim_Date` | | Built in Power BI in Milestone 3 |
+| `Dim_Date` | | Calculated DAX table, marked as the date table, 2021-01-01 to 2025-12-31 |
  
-The staging queries `orders` and `dataset_statistics` are not loaded into the model. Relationships are created in Milestone 3.
+The staging queries `orders` and `dataset_statistics` are not loaded into the model. All four relationships are one-to-many, single direction, from each dimension to the fact table.
  
 **Design decision:** `orders.csv` has no `product_id` and `order_items.csv` has no order attributes, and the two files disagree on totals by about 8.6% (issue 10). `Fact_OrderItems` is the single fact because it is the only grain that supports all five business questions, and the order-level attributes live in `Dim_Order`. The alternative, `orders` as the main fact with `order_items` as a detail table, would tie to the published totals but puts two sets of numbers on the same report page.
  
